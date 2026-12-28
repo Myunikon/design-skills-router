@@ -9,7 +9,7 @@ No new design advice here — just the good parts, pinned, plus the glue.
 
 ## Demo
 
-![design-skills-router](site/og.svg)
+![design-skills-router](site/og.png)
 
 **[Try the router in your browser →](https://Myunikon.github.io/design-skills-router/)**
 
