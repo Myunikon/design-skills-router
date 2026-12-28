@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "design-skills-router",
+  "metadata": {
+    "description": "Routes to one of five design skills (no-slop-design, hallmark, impeccable, ui-ux-pro-max, emil) so they do not conflict."
+  },
+  "owner": {
+    "name": "design-skills-router contributors"
+  },
+  "plugins": [
+    {
+      "name": "design-skills-router",
+      "description": "Design skills for coding agents with a router that prevents them from conflicting. Vendored from MIT/Apache-2.0 upstreams; see NOTICE.md.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "design",
+      "tags": ["design", "ui", "ux", "animation", "anti-slop", "skills", "router"]
+    }
+  ]
+}

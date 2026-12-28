@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design-skills-router — one design skill per task</title>
+<meta name="description" content="Bundles five AI design skills and routes to exactly one per task so they stop fighting. Vendored at pinned commits.">
+<link rel="canonical" href="https://Myunikon.github.io/design-skills-router/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="design-skills-router — one design skill per task">
+<meta property="og:description" content="Routes to one of five design skills (no-slop-design, hallmark, impeccable, ui-ux-pro-max, emil) so they do not conflict.">
+<meta property="og:url" content="https://Myunikon.github.io/design-skills-router/">
+<meta property="og:image" content="https://Myunikon.github.io/design-skills-router/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="design-skills-router — one design skill per task">
+<meta name="twitter:description" content="Five AI design skills. One gets loaded.">
+<meta name="twitter:image" content="https://Myunikon.github.io/design-skills-router/og.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"design-skills-router","description":"Bundles five AI design skills and routes to exactly one per task.","codeRepository":"https://github.com/Myunikon/design-skills-router","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Markdown"}
+</script>
+<style>
+  :root{
+    --bg:#f4f1ea; --paper:#fbf9f4; --ink:#1a1a18; --muted:#6b675e; --line:#d8d2c4;
+    --accent:#b8462a; --ok:#2f6f4f; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif)}
+  .mono{font-family:var(--mono)}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,241,234,.92);backdrop-filter:blur(6px);z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+  .brand b{color:var(--accent)}
+  nav a{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--muted);margin-left:20px}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:88px 0 64px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0 0 24px;max-width:15ch}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:0 0 34px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-family:var(--mono);font-size:13px;text-decoration:none;padding:11px 18px;border:1px solid var(--ink);border-radius:2px}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:hover{opacity:.85}
+  .btn svg{vertical-align:-3px;margin-right:7px}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;font-weight:500;line-height:1.1;margin:0 0 14px}
+  h2 .n{font-family:var(--mono);font-size:13px;color:var(--accent);display:block;letter-spacing:.1em;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:62ch;margin:0 0 36px}
+  /* problem / fix */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
+  .split>div{padding:28px}
+  .split>div+div{border-left:1px solid var(--line)}
+  .split h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:var(--muted)}
+  .split .bad h3{color:var(--accent)}
+  .split .good h3{color:var(--ok)}
+  .split ul{margin:0;padding-left:18px}
+  .split li{margin:0 0 8px}
+  .split code{font-family:var(--mono);font-size:13px;background:#ece7da;padding:1px 5px;border-radius:2px}
+  .arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;font-family:var(--mono);font-size:13px}
+  .arrow .pill{background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:999px}
+  /* routing demo */
+  .demo{border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:340px 1fr}
+  .demo .ask{padding:28px;border-right:1px solid var(--line)}
+  .demo .ask label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+  .prompts{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .prompts button{text-align:left;font:15px/1.4 var(--serif);background:transparent;border:1px solid var(--line);padding:10px 12px;border-radius:2px;cursor:pointer;color:var(--ink)}
+  .prompts button:hover{border-color:var(--ink)}
+  .prompts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ask .hint{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
+  .demo .pick{padding:28px;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+  .demo .pick .using{font-family:var(--mono);font-size:13px;color:var(--ok);margin-bottom:10px}
+  .demo .pick .skill{font-size:34px;letter-spacing:-.02em;margin-bottom:10px}
+  .demo .pick .why{color:var(--muted);max-width:46ch}
+  .demo .pick .path{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:18px}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--muted);font-weight:500;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+  td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+  td code{font-family:var(--mono);font-size:13px;background:#ece7da;padding:1px 5px;border-radius:2px}
+  .lic{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  /* install */
+  .code{position:relative;background:#1c1b18;color:#e9e4d8;font-family:var(--mono);font-size:14px;padding:18px 20px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px}
+  .code .cmd{white-space:pre-wrap;word-break:break-all}
+  .code .prompt{color:#7d7666;user-select:none}
+  .code button{font-family:var(--mono);font-size:11px;background:transparent;color:#b9b2a0;border:1px solid #4a463d;border-radius:2px;padding:5px 9px;cursor:pointer;flex:none}
+  .code button:hover{color:#fff;border-color:#8a8270}
+  footer{padding:40px 0 64px;color:var(--muted);font-size:14px}
+  footer a{color:var(--ink)}
+  @media (max-width:780px){
+    .split,.demo{grid-template-columns:1fr}
+    .split>div+div{border-left:0;border-top:1px solid var(--line)}
+    .demo .ask{border-right:0;border-bottom:1px solid var(--line)}
+    nav{display:none}
+    .hero{padding:56px 0 44px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><b>design</b>-skills-router</a>
+    <nav>
+      <a href="#why">Why</a>
+      <a href="#routing">Routing</a>
+      <a href="#inside">Inside</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="kicker">Agent skills · MIT · vendored at pinned commits</p>
+  <h1>Five design skills. <em>One</em> gets loaded.</h1>
+  <p class="lede">A coding agent asked to build a landing page will happily load three anti-slop skills at once and follow whichever paragraph it read last. This bundle pins the five good ones and adds a router that picks exactly one.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Myunikon/design-skills-router">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      View on GitHub
+    </a>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <h2><span class="n">01 — The problem</span>Loaded together, they fight.</h2>
+    <p class="sub">Every skill in the bundle answers the same question in a different voice. The router turns "which one?" into a decision table instead of a coin flip.</p>
+    <div class="split">
+      <div class="bad">
+        <h3>Without a router</h3>
+        <ul>
+          <li>Agent loads <code>hallmark</code> + <code>ui-ux-pro-max</code> + <code>impeccable</code> for one page</li>
+          <li>Three visual directions in one build</li>
+          <li>Context budget spent on skills that disagree</li>
+          <li>Output looks like the average of five styles</li>
+        </ul>
+      </div>
+      <div class="good">
+        <h3>With design-skills-router</h3>
+        <ul>
+          <li>One line: <code>Using: hallmark</code></li>
+          <li>One visual direction per task</li>
+          <li><code>hallmark</code> + <code>ui-ux-pro-max</code> can never be loaded together</li>
+          <li>Each skill's own lint, gates and review still run</li>
+        </ul>
+      </div>
+    </div>
+    <div class="arrow"><span class="pill">the router</span> → picks one → <span class="pill">the skill</span> → builds</div>
+  </div>
+</section>
+
+<section id="routing">
+  <div class="wrap">
+    <h2><span class="n">02 — Routing</span>Ask it something. Watch what loads.</h2>
+    <p class="sub">The same table lives in <code>skills/design-router/SKILL.md</code>. Click a prompt.</p>
+    <div class="demo">
+      <div class="ask">
+        <label for="p">User prompt</label>
+        <div class="prompts" id="p" role="group" aria-label="Example prompts">
+          <button type="button" data-i="0" aria-pressed="true">Build a landing page for a coffee subscription</button>
+          <button type="button" data-i="1" aria-pressed="false">The hero animation feels janky</button>
+          <button type="button" data-i="2" aria-pressed="false">Audit this dashboard for UX problems</button>
+          <button type="button" data-i="3" aria-pressed="false">Pick a palette and font pair for a fintech app</button>
+          <button type="button" data-i="4" aria-pressed="false">Redesign the pricing page from scratch</button>
+          <button type="button" data-i="5" aria-pressed="false">Which library should I use for toasts?</button>
+        </div>
+        <p class="hint">One skill per task. Never two at once.</p>
+      </div>
+      <div class="pick" aria-live="polite">
+        <p class="using" id="using">Using: hallmark</p>
+        <p class="skill" id="skill">hallmark</p>
+        <p class="why" id="why">A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.</p>
+        <p class="path" id="path">skills/hallmark/SKILL.md</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <h2><span class="n">03 — Inside</span>What is in the bundle.</h2>
+    <p class="sub">Five upstream skills, copied unmodified and pinned to a commit. The only original files are the router, the scripts and this page.</p>
+    <table>
+      <thead><tr><th>Skill</th><th>What it is for</th><th>Upstream</th><th>License</th></tr></thead>
+      <tbody>
+        <tr><td>design-router</td><td><b>Original.</b> Picks one skill per task</td><td class="lic">this repo</td><td class="lic">MIT</td></tr>
+        <tr><td>no-slop-design</td><td>Research → tokens → composition → self-critique</td><td class="lic">agshinrajabov/no-slop-design</td><td class="lic">MIT</td></tr>
+        <tr><td>hallmark</td><td>Anti-slop landing pages, dealt theme, browser lint, gates</td><td class="lic">nutlope/hallmark</td><td class="lic">MIT</td></tr>
+        <tr><td>impeccable</td><td>Critique, audit, polish, 24 commands, native refs</td><td class="lic">pbakaus/impeccable</td><td class="lic">Apache-2.0</td></tr>
+        <tr><td>ui-ux-pro-max</td><td>Searchable styles, palettes, fonts, charts, stacks</td><td class="lic">nextlevelbuilder/ui-ux-pro-max-skill</td><td class="lic">MIT</td></tr>
+        <tr><td>emil/*</td><td>Craft-level motion, gestures, prototypes, review (17 skills)</td><td class="lic">emilkowalski/skills</td><td class="lic">MIT</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2><span class="n">04 — Install</span>One command.</h2>
+    <p class="sub">Works with Claude Code, Codex, Cursor, Copilot, OpenCode and any agent that reads <code>SKILL.md</code>.</p>
+
+    <div class="code">
+      <span><span class="prompt">$ </span><span class="cmd">/plugin marketplace add Myunikon/design-skills-router</span></span>
+      <button type="button" data-copy="/plugin marketplace add Myunikon/design-skills-router">Copy</button>
+    </div>
+    <div class="code">
+      <span><span class="prompt">$ </span><span class="cmd">npx skills@latest add Myunikon/design-skills-router</span></span>
+      <button type="button" data-copy="npx skills@latest add Myunikon/design-skills-router">Copy</button>
+    </div>
+    <p class="sub" style="margin-bottom:0">Update upstream skills: <code>node scripts/sync-upstream.mjs</code>. Verify licenses: <code>node scripts/check-licenses.mjs</code>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Every skill under <code>skills/</code> is the work of its upstream author. See <a href="https://github.com/Myunikon/design-skills-router/blob/main/NOTICE.md">NOTICE.md</a>. Router, scripts and page: MIT.</p>
+  </div>
+</footer>
+
+<script>
+  const ROUTES = [
+    { skill: 'hallmark', why: 'A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.', path: 'skills/hallmark/SKILL.md' },
+    { skill: 'emil/improve-animations', why: 'Review and fix motion that already exists: jank, dropped frames, wrong easing.', path: 'skills/emil/improve-animations/SKILL.md' },
+    { skill: 'impeccable', why: 'Audit, critique, polish. 24 commands, critique rubric, craft floor.', path: 'skills/impeccable/SKILL.md' },
+    { skill: 'ui-ux-pro-max', why: 'Pick a style, palette, font pairing, chart type or stack-specific pattern.', path: 'skills/ui-ux-pro-max/SKILL.md' },
+    { skill: 'no-slop-design', why: 'New project from zero: discovery, mini research, moodboard, design tokens.', path: 'skills/no-slop-design/SKILL.md' },
+    { skill: 'emil/pick-ui-library', why: 'Choose a library for a UI primitive from a curated list.', path: 'skills/emil/pick-ui-library/SKILL.md' }
+  ];
+  const btns = [...document.querySelectorAll('.prompts button')];
+  const $ = (id) => document.getElementById(id);
+  function select(i) {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    const r = ROUTES[i];
+    $('using').textContent = 'Using: ' + r.skill;
+    $('skill').textContent = r.skill;
+    $('why').textContent = r.why;
+    $('path').textContent = r.path;
+  }
+  btns.forEach((b) => b.addEventListener('click', () => select(+b.dataset.i)));
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
+      const t = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => (btn.textContent = t), 1200);
+    });
+  });
+</script>
+</body>
+</html>
