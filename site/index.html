@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>design-skills-router — one design skill per task</title>
-<meta name="description" content="Bundles five AI design skills and routes to exactly one per task so they stop fighting. Vendored at pinned commits.">
+<title>design-skills-router — five design skills, one gets loaded</title>
+<meta name="description" content="Bundles five AI design skills (no-slop-design, hallmark, impeccable, ui-ux-pro-max, emil) and routes to exactly one per task so they stop contradicting each other.">
 <link rel="canonical" href="https://Myunikon.github.io/design-skills-router/">
 <meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="design-skills-router — one design skill per task">
-<meta property="og:description" content="Routes to one of five design skills (no-slop-design, hallmark, impeccable, ui-ux-pro-max, emil) so they do not conflict.">
+<meta property="og:title" content="design-skills-router — five design skills, one gets loaded">
+<meta property="og:description" content="Routes to one of five design skills so they do not conflict. Vendored at pinned commits.">
 <meta property="og:url" content="https://Myunikon.github.io/design-skills-router/">
 <meta property="og:image" content="https://Myunikon.github.io/design-skills-router/og.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="design-skills-router — one design skill per task">
+<meta name="twitter:title" content="design-skills-router — five design skills, one gets loaded">
 <meta name="twitter:description" content="Five AI design skills. One gets loaded.">
 <meta name="twitter:image" content="https://Myunikon.github.io/design-skills-router/og.svg">
 <script type="application/ld+json">
@@ -21,240 +22,404 @@
 </script>
 <style>
   :root{
-    --bg:#f4f1ea; --paper:#fbf9f4; --ink:#1a1a18; --muted:#6b675e; --line:#d8d2c4;
-    --accent:#b8462a; --ok:#2f6f4f; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --bg:#ffffff;
+    --soft:#f5f5f3;
+    --ink:#101014;
+    --ink-2:#3f3f47;
+    --muted:#6d6d77;
+    --line:#e5e5e0;
+    --accent:#ff4b1f;
+    --accent-soft:#fff1ec;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --r:6px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f0f12;
+      --soft:#17171c;
+      --ink:#f3f3f0;
+      --ink-2:#c8c8c4;
+      --muted:#8e8e99;
+      --line:#28282f;
+      --accent:#ff6a44;
+      --accent-soft:#2a1510;
+    }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif)}
-  .mono{font-family:var(--mono)}
-  a{color:inherit}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,241,234,.92);backdrop-filter:blur(6px);z-index:5}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-  .brand{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
-  .brand b{color:var(--accent)}
-  nav a{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--muted);margin-left:20px}
-  nav a:hover{color:var(--ink)}
-  .hero{padding:88px 0 64px}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
-  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0 0 24px;max-width:15ch}
-  h1 em{font-style:italic;color:var(--accent)}
-  .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:0 0 34px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;font-family:var(--mono);font-size:13px;text-decoration:none;padding:11px 18px;border:1px solid var(--ink);border-radius:2px}
-  .btn.primary{background:var(--ink);color:var(--paper)}
-  .btn:hover{opacity:.85}
-  .btn svg{vertical-align:-3px;margin-right:7px}
-  .rule{height:1px;background:var(--line);border:0;margin:0}
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;font-weight:500;line-height:1.1;margin:0 0 14px}
-  h2 .n{font-family:var(--mono);font-size:13px;color:var(--accent);display:block;letter-spacing:.1em;margin-bottom:12px}
-  .sub{color:var(--muted);max-width:62ch;margin:0 0 36px}
-  /* problem / fix */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
-  .split>div{padding:28px}
-  .split>div+div{border-left:1px solid var(--line)}
-  .split h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:var(--muted)}
-  .split .bad h3{color:var(--accent)}
-  .split .good h3{color:var(--ok)}
-  .split ul{margin:0;padding-left:18px}
-  .split li{margin:0 0 8px}
-  .split code{font-family:var(--mono);font-size:13px;background:#ece7da;padding:1px 5px;border-radius:2px}
-  .arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;font-family:var(--mono);font-size:13px}
-  .arrow .pill{background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:999px}
-  /* routing demo */
-  .demo{border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:340px 1fr}
-  .demo .ask{padding:28px;border-right:1px solid var(--line)}
-  .demo .ask label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
-  .prompts{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-  .prompts button{text-align:left;font:15px/1.4 var(--serif);background:transparent;border:1px solid var(--line);padding:10px 12px;border-radius:2px;cursor:pointer;color:var(--ink)}
-  .prompts button:hover{border-color:var(--ink)}
-  .prompts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .ask .hint{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
-  .demo .pick{padding:28px;display:flex;flex-direction:column;justify-content:center;min-height:260px}
-  .demo .pick .using{font-family:var(--mono);font-size:13px;color:var(--ok);margin-bottom:10px}
-  .demo .pick .skill{font-size:34px;letter-spacing:-.02em;margin-bottom:10px}
-  .demo .pick .why{color:var(--muted);max-width:46ch}
-  .demo .pick .path{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:18px}
-  /* table */
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--muted);font-weight:500;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
-  td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
-  td code{font-family:var(--mono);font-size:13px;background:#ece7da;padding:1px 5px;border-radius:2px}
-  .lic{font-family:var(--mono);font-size:12px;color:var(--muted)}
-  /* install */
-  .code{position:relative;background:#1c1b18;color:#e9e4d8;font-family:var(--mono);font-size:14px;padding:18px 20px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px}
-  .code .cmd{white-space:pre-wrap;word-break:break-all}
-  .code .prompt{color:#7d7666;user-select:none}
-  .code button{font-family:var(--mono);font-size:11px;background:transparent;color:#b9b2a0;border:1px solid #4a463d;border-radius:2px;padding:5px 9px;cursor:pointer;flex:none}
-  .code button:hover{color:#fff;border-color:#8a8270}
-  footer{padding:40px 0 64px;color:var(--muted);font-size:14px}
-  footer a{color:var(--ink)}
-  @media (max-width:780px){
-    .split,.demo{grid-template-columns:1fr}
-    .split>div+div{border-left:0;border-top:1px solid var(--line)}
-    .demo .ask{border-right:0;border-bottom:1px solid var(--line)}
-    nav{display:none}
-    .hero{padding:56px 0 44px}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 var(--sans);
+    -webkit-font-smoothing:antialiased;
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  code,pre,.mono{font-family:var(--mono)}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* top bar */
+  .bar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+  .mark i{width:18px;height:18px;background:var(--accent);border-radius:3px;display:block;transform:rotate(45deg)}
+  .bar nav{display:flex;gap:22px;align-items:center}
+  .bar nav a{text-decoration:none;font-size:14px;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+  .bar .gh{display:inline-flex;align-items:center;gap:7px;font-size:14px;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:var(--r);color:var(--ink)}
+  .bar .gh:hover{border-color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start;padding:76px 0 64px}
+  h1{font-size:clamp(44px,6.2vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:680;margin:0 0 22px;max-width:11ch}
+  h1 span{display:block}
+  .lede{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:50ch;margin:0 0 30px}
+  .lede b{color:var(--ink);font-weight:600}
+  .cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--soft);border-radius:var(--r);padding:12px 14px;font-size:13.5px;margin:0 0 14px;overflow:auto}
+  .cmd .p{color:var(--accent);margin-right:8px;user-select:none}
+  .cmd button{flex:none;font:12px/1 var(--mono);background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;border-radius:4px;cursor:pointer}
+  .cmd button:hover{color:var(--ink);border-color:var(--ink)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;font-weight:550;padding:11px 16px;border-radius:var(--r);border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:hover{opacity:.88}
+  .meta{margin-top:26px;font-size:12.5px;color:var(--muted);font-family:var(--mono);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+
+  /* router panel */
+  .panel{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+  .panel-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font:12px/1 var(--mono);color:var(--muted)}
+  .panel-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .panel-head .grow{flex:1}
+  .panel-body{padding:16px}
+  .field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--soft)}
+  .field input{flex:1;border:0;background:transparent;font:15px/1.4 var(--sans);color:var(--ink);outline:none;min-width:0}
+  .field input::placeholder{color:var(--muted)}
+  .field .caret{width:2px;height:18px;background:var(--accent);animation:blink 1.1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sugg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .sugg button{font:12.5px/1.3 var(--sans);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer}
+  .sugg button:hover{border-color:var(--ink);color:var(--ink)}
+  .verdict{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .v-top{display:flex;align-items:center;gap:10px;font:12px/1 var(--mono);color:var(--muted)}
+  .tag{font:11px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);padding:5px 7px;border-radius:4px}
+  .v-name{font:600 26px/1.15 var(--mono);letter-spacing:-.02em;margin:10px 0 8px;word-break:break-word}
+  .v-why{margin:0;color:var(--ink-2);font-size:15px;min-height:3.1em}
+  .v-path{margin:12px 0 0;font:12px/1.4 var(--mono);color:var(--muted)}
+  .conflict{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .conflict .lbl{font:11px/1 var(--mono);color:var(--muted);margin-right:4px}
+  .chip{font:12px/1 var(--mono);border:1px solid var(--line);padding:5px 8px;border-radius:4px;color:var(--muted)}
+  .chip.bad{color:var(--muted);border-style:dashed}
+
+  /* sections */
+  section{border-top:1px solid var(--line);padding:72px 0}
+  h2{font-size:clamp(30px,4vw,44px);line-height:1.04;letter-spacing:-.035em;font-weight:660;margin:0 0 16px;max-width:16ch}
+  .sub{color:var(--ink-2);max-width:62ch;margin:0 0 40px;font-size:16.5px}
+  .sub code,.inline{font:13px/1.4 var(--mono);background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .compare>div{padding:26px}
+  .compare>div+div{border-left:1px solid var(--line);background:var(--soft)}
+  .compare h3{font-size:15px;font-weight:620;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .compare h3 .x{color:var(--accent);font-family:var(--mono)}
+  .rows{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .rows li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .rows li:last-child{border-bottom:0}
+  .rows li b{font-weight:550;font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+  .rows li span{color:var(--muted);text-align:right}
+  .verdictline{margin-top:14px;padding:11px 12px;border-radius:var(--r);font-size:14px;background:var(--bg);border:1px solid var(--line)}
+  .verdictline b{font-family:var(--mono);font-size:13px}
+
+  /* skills */
+  .skills{display:grid;gap:0;border-top:1px solid var(--line)}
+  .skill{display:grid;grid-template-columns:210px 1fr 250px;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+  .skill .nm{display:flex;align-items:center;gap:8px;font:600 14.5px/1.3 var(--mono);letter-spacing:-.01em}
+  .skill .nm .new{font:10px/1 var(--mono);text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:4px 5px;border-radius:4px}
+  .skill .role{color:var(--ink-2);font-size:15px}
+  .skill .src{font:12.5px/1.5 var(--mono);color:var(--muted)}
+  .skill .src a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .skill .src a:hover{border-color:var(--accent);color:var(--ink)}
+  .lic{display:inline-block;margin-top:6px;font:10.5px/1 var(--mono);border:1px solid var(--line);border-radius:3px;padding:4px 5px;color:var(--muted)}
+
+  /* install */
+  .install{display:grid;gap:14px;max-width:820px}
+  .step{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+  .step .k{font-size:14px;color:var(--muted)}
+  .code{position:relative;border:1px solid var(--line);background:var(--soft);border-radius:var(--r);padding:14px 16px;font:13.5px/1.5 var(--mono);display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:auto}
+  .code .p{color:var(--accent);user-select:none}
+  .code button{flex:none;font:12px/1 var(--mono);background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;border-radius:4px;cursor:pointer}
+  .code button:hover{color:var(--ink);border-color:var(--ink)}
+  .note{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:70ch}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:13.5px}
+  footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:40px;padding:52px 0 44px}
+    h1{max-width:none}
+    .skill{grid-template-columns:1fr;gap:8px}
+    .skill .src{text-align:left}
+  }
+  @media (max-width:640px){
+    .bar nav{display:none}
+    .compare{grid-template-columns:1fr}
+    .compare>div+div{border-left:0;border-top:1px solid var(--line)}
+    .step{grid-template-columns:1fr;gap:8px}
+    section{padding:52px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
 
-<header>
+<header class="bar">
   <div class="wrap">
-    <a class="brand" href="#"><b>design</b>-skills-router</a>
+    <a class="mark" href="#"><i></i>design-skills-router</a>
     <nav>
-      <a href="#why">Why</a>
-      <a href="#routing">Routing</a>
-      <a href="#inside">Inside</a>
+      <a href="#problem">Problem</a>
+      <a href="#skills">Skills</a>
       <a href="#install">Install</a>
+      <a class="gh" href="https://github.com/Myunikon/design-skills-router">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
     </nav>
   </div>
 </header>
 
-<div class="wrap hero">
-  <p class="kicker">Agent skills · MIT · vendored at pinned commits</p>
-  <h1>Five design skills. <em>One</em> gets loaded.</h1>
-  <p class="lede">A coding agent asked to build a landing page will happily load three anti-slop skills at once and follow whichever paragraph it read last. This bundle pins the five good ones and adds a router that picks exactly one.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://github.com/Myunikon/design-skills-router">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      View on GitHub
-    </a>
-    <a class="btn" href="#install">Install</a>
-  </div>
-</div>
+<main class="wrap">
 
-<section id="why">
-  <div class="wrap">
-    <h2><span class="n">01 — The problem</span>Loaded together, they fight.</h2>
-    <p class="sub">Every skill in the bundle answers the same question in a different voice. The router turns "which one?" into a decision table instead of a coin flip.</p>
-    <div class="split">
-      <div class="bad">
-        <h3>Without a router</h3>
-        <ul>
-          <li>Agent loads <code>hallmark</code> + <code>ui-ux-pro-max</code> + <code>impeccable</code> for one page</li>
-          <li>Three visual directions in one build</li>
-          <li>Context budget spent on skills that disagree</li>
-          <li>Output looks like the average of five styles</li>
-        </ul>
+  <div class="hero">
+    <div>
+      <h1><span>Five design</span><span>skills. One</span><span>gets loaded.</span></h1>
+      <p class="lede">Coding agents don't lack design advice — they have too much of it. Five anti-slop skills, each with its own opinion, loaded in the same task and cancelling each other out. This bundle pins the good ones and adds a <b>router that picks exactly one</b>.</p>
+
+      <div class="cmd">
+        <span><span class="p">$</span>/plugin marketplace add Myunikon/design-skills-router</span>
+        <button type="button" data-copy="/plugin marketplace add Myunikon/design-skills-router">Copy</button>
       </div>
-      <div class="good">
-        <h3>With design-skills-router</h3>
-        <ul>
-          <li>One line: <code>Using: hallmark</code></li>
-          <li>One visual direction per task</li>
-          <li><code>hallmark</code> + <code>ui-ux-pro-max</code> can never be loaded together</li>
-          <li>Each skill's own lint, gates and review still run</li>
-        </ul>
+
+      <div class="cta">
+        <a class="btn" href="https://github.com/Myunikon/design-skills-router">View on GitHub</a>
+        <a class="btn ghost" href="#install">Install</a>
       </div>
+
+      <p class="meta">
+        <span>5 skills · 17 emil sub-skills</span>
+        <span>MIT + Apache-2.0</span>
+        <span>vendored at pinned commits</span>
+      </p>
     </div>
-    <div class="arrow"><span class="pill">the router</span> → picks one → <span class="pill">the skill</span> → builds</div>
-  </div>
-</section>
 
-<section id="routing">
-  <div class="wrap">
-    <h2><span class="n">02 — Routing</span>Ask it something. Watch what loads.</h2>
-    <p class="sub">The same table lives in <code>skills/design-router/SKILL.md</code>. Click a prompt.</p>
-    <div class="demo">
-      <div class="ask">
-        <label for="p">User prompt</label>
-        <div class="prompts" id="p" role="group" aria-label="Example prompts">
-          <button type="button" data-i="0" aria-pressed="true">Build a landing page for a coffee subscription</button>
-          <button type="button" data-i="1" aria-pressed="false">The hero animation feels janky</button>
-          <button type="button" data-i="2" aria-pressed="false">Audit this dashboard for UX problems</button>
-          <button type="button" data-i="3" aria-pressed="false">Pick a palette and font pair for a fintech app</button>
-          <button type="button" data-i="4" aria-pressed="false">Redesign the pricing page from scratch</button>
-          <button type="button" data-i="5" aria-pressed="false">Which library should I use for toasts?</button>
+    <div class="panel" aria-label="Router demo">
+      <div class="panel-head"><span class="dot"></span> design-router <span class="grow"></span> one skill per task</div>
+      <div class="panel-body">
+        <div class="field">
+          <span class="mono" style="color:var(--accent);font-size:13px">&gt;</span>
+          <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Describe a UI task…" aria-label="Describe a UI task">
+          <span class="caret" aria-hidden="true"></span>
         </div>
-        <p class="hint">One skill per task. Never two at once.</p>
-      </div>
-      <div class="pick" aria-live="polite">
-        <p class="using" id="using">Using: hallmark</p>
-        <p class="skill" id="skill">hallmark</p>
-        <p class="why" id="why">A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.</p>
-        <p class="path" id="path">skills/hallmark/SKILL.md</p>
+
+        <div class="sugg" id="sugg">
+          <button type="button" data-p="Build a landing page for a coffee subscription">landing page</button>
+          <button type="button" data-p="Audit this dashboard for UX problems">audit a dashboard</button>
+          <button type="button" data-p="The hero animation feels janky">janky animation</button>
+          <button type="button" data-p="Pick a palette and font pair for a fintech app">palette + fonts</button>
+          <button type="button" data-p="Redesign the pricing page from scratch">redesign from scratch</button>
+          <button type="button" data-p="Which library should I use for toasts?">which library?</button>
+        </div>
+
+        <div class="verdict" aria-live="polite">
+          <div class="v-top"><span class="tag">using</span> <span id="v-top">hallmark</span></div>
+          <p class="v-name" id="v-name">hallmark</p>
+          <p class="v-why" id="v-why">A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.</p>
+          <p class="v-path" id="v-path">skills/hallmark/SKILL.md</p>
+        </div>
+
+        <div class="conflict">
+          <span class="lbl">without the router, an agent tends to load</span>
+          <span class="chip bad">hallmark</span>
+          <span class="chip bad">impeccable</span>
+          <span class="chip bad">ui-ux-pro-max</span>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<section id="inside">
-  <div class="wrap">
-    <h2><span class="n">03 — Inside</span>What is in the bundle.</h2>
+  <section id="problem">
+    <h2>Loaded together, they contradict.</h2>
+    <p class="sub">Every skill here answers the same question in a different voice. The router turns “which one?” into a decision table instead of a coin flip.</p>
+
+    <div class="compare">
+      <div>
+        <h3><span class="x">×</span> Without a router</h3>
+        <ul class="rows">
+          <li><b>hallmark</b><span>“take a dealt theme, pass the lint”</span></li>
+          <li><b>ui-ux-pro-max</b><span>“pick a style from the 80-style DB”</span></li>
+          <li><b>impeccable</b><span>“run critique, then polish”</span></li>
+        </ul>
+        <p class="verdictline"><b>result:</b> three visual directions in one page, context spent on skills that disagree.</p>
+      </div>
+      <div>
+        <h3><span class="x" style="color:var(--ink)">→</span> With design-skills-router</h3>
+        <ul class="rows">
+          <li><b>Using: hallmark</b><span>one line, stated up front</span></li>
+          <li><b>one skill</b><span>never two at once</span></li>
+          <li><b>hard rules</b><span>hallmark + ui-ux-pro-max can't co-load</span></li>
+        </ul>
+        <p class="verdictline"><b>result:</b> one direction, one page — and each skill's own lint, gates and review still run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>What is in the bundle.</h2>
     <p class="sub">Five upstream skills, copied unmodified and pinned to a commit. The only original files are the router, the scripts and this page.</p>
-    <table>
-      <thead><tr><th>Skill</th><th>What it is for</th><th>Upstream</th><th>License</th></tr></thead>
-      <tbody>
-        <tr><td>design-router</td><td><b>Original.</b> Picks one skill per task</td><td class="lic">this repo</td><td class="lic">MIT</td></tr>
-        <tr><td>no-slop-design</td><td>Research → tokens → composition → self-critique</td><td class="lic">agshinrajabov/no-slop-design</td><td class="lic">MIT</td></tr>
-        <tr><td>hallmark</td><td>Anti-slop landing pages, dealt theme, browser lint, gates</td><td class="lic">nutlope/hallmark</td><td class="lic">MIT</td></tr>
-        <tr><td>impeccable</td><td>Critique, audit, polish, 24 commands, native refs</td><td class="lic">pbakaus/impeccable</td><td class="lic">Apache-2.0</td></tr>
-        <tr><td>ui-ux-pro-max</td><td>Searchable styles, palettes, fonts, charts, stacks</td><td class="lic">nextlevelbuilder/ui-ux-pro-max-skill</td><td class="lic">MIT</td></tr>
-        <tr><td>emil/*</td><td>Craft-level motion, gestures, prototypes, review (17 skills)</td><td class="lic">emilkowalski/skills</td><td class="lic">MIT</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
 
-<section id="install">
-  <div class="wrap">
-    <h2><span class="n">04 — Install</span>One command.</h2>
+    <div class="skills">
+      <div class="skill">
+        <div class="nm">design-router <span class="new">new</span></div>
+        <div class="role">The decision table. Always active, picks one skill per task.</div>
+        <div class="src">this repo<br><span class="lic">MIT</span></div>
+      </div>
+      <div class="skill">
+        <div class="nm">no-slop-design</div>
+        <div class="role">Research → tokens → composition → self-critique, from zero.</div>
+        <div class="src"><a href="https://github.com/agshinrajabov/no-slop-design">agshinrajabov/no-slop-design</a><br><span class="lic">MIT</span> <span class="mono" style="font-size:11px">ae2ecc2</span></div>
+      </div>
+      <div class="skill">
+        <div class="nm">hallmark</div>
+        <div class="role">Anti-slop landing pages: dealt theme, browser lint, tiered gates.</div>
+        <div class="src"><a href="https://github.com/nutlope/hallmark">nutlope/hallmark</a><br><span class="lic">MIT</span> <span class="mono" style="font-size:11px">04977e1</span></div>
+      </div>
+      <div class="skill">
+        <div class="nm">impeccable</div>
+        <div class="role">Critique, audit, polish, 24 commands, native iOS/Android refs.</div>
+        <div class="src"><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a><br><span class="lic">Apache-2.0</span> <span class="mono" style="font-size:11px">6e77654</span></div>
+      </div>
+      <div class="skill">
+        <div class="nm">ui-ux-pro-max</div>
+        <div class="role">Searchable styles, palettes, fonts, charts and stack patterns.</div>
+        <div class="src"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a><br><span class="lic">MIT</span> <span class="mono" style="font-size:11px">6232af2</span></div>
+      </div>
+      <div class="skill">
+        <div class="nm">emil/* <span class="lic">17 skills</span></div>
+        <div class="role">Craft-level motion, gestures, prototypes, review.</div>
+        <div class="src"><a href="https://github.com/emilkowalski/skills">emilkowalski/skills</a><br><span class="lic">MIT</span> <span class="mono" style="font-size:11px">3ee2f06</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install.</h2>
     <p class="sub">Works with Claude Code, Codex, Cursor, Copilot, OpenCode and any agent that reads <code>SKILL.md</code>.</p>
 
-    <div class="code">
-      <span><span class="prompt">$ </span><span class="cmd">/plugin marketplace add Myunikon/design-skills-router</span></span>
-      <button type="button" data-copy="/plugin marketplace add Myunikon/design-skills-router">Copy</button>
+    <div class="install">
+      <div class="step">
+        <div class="k">Claude Code plugin</div>
+        <div class="code"><span><span class="p">$</span>/plugin marketplace add Myunikon/design-skills-router</span><button type="button" data-copy="/plugin marketplace add Myunikon/design-skills-router">Copy</button></div>
+      </div>
+      <div class="step">
+        <div class="k">Any Agent Skills agent</div>
+        <div class="code"><span><span class="p">$</span>npx skills@latest add Myunikon/design-skills-router</span><button type="button" data-copy="npx skills@latest add Myunikon/design-skills-router">Copy</button></div>
+      </div>
+      <div class="step">
+        <div class="k">Update / verify</div>
+        <div class="code"><span><span class="p">$</span>node scripts/sync-upstream.mjs && node scripts/check-licenses.mjs</span><button type="button" data-copy="node scripts/sync-upstream.mjs && node scripts/check-licenses.mjs">Copy</button></div>
+      </div>
     </div>
-    <div class="code">
-      <span><span class="prompt">$ </span><span class="cmd">npx skills@latest add Myunikon/design-skills-router</span></span>
-      <button type="button" data-copy="npx skills@latest add Myunikon/design-skills-router">Copy</button>
-    </div>
-    <p class="sub" style="margin-bottom:0">Update upstream skills: <code>node scripts/sync-upstream.mjs</code>. Verify licenses: <code>node scripts/check-licenses.mjs</code>.</p>
-  </div>
-</section>
+
+    <p class="note">Every skill under <code>skills/</code> is the work of its upstream author and keeps its own license — see <a href="https://github.com/Myunikon/design-skills-router/blob/main/NOTICE.md" style="color:var(--ink)">NOTICE.md</a>. The router, scripts and this page are MIT.</p>
+  </section>
+
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>Every skill under <code>skills/</code> is the work of its upstream author. See <a href="https://github.com/Myunikon/design-skills-router/blob/main/NOTICE.md">NOTICE.md</a>. Router, scripts and page: MIT.</p>
+  <div class="wrap row">
+    <span>design-skills-router · built from MIT/Apache-2.0 upstreams</span>
+    <span><a href="https://github.com/Myunikon/design-skills-router">github.com/Myunikon/design-skills-router</a></span>
   </div>
 </footer>
 
 <script>
-  const ROUTES = [
-    { skill: 'hallmark', why: 'A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.', path: 'skills/hallmark/SKILL.md' },
-    { skill: 'emil/improve-animations', why: 'Review and fix motion that already exists: jank, dropped frames, wrong easing.', path: 'skills/emil/improve-animations/SKILL.md' },
-    { skill: 'impeccable', why: 'Audit, critique, polish. 24 commands, critique rubric, craft floor.', path: 'skills/impeccable/SKILL.md' },
-    { skill: 'ui-ux-pro-max', why: 'Pick a style, palette, font pairing, chart type or stack-specific pattern.', path: 'skills/ui-ux-pro-max/SKILL.md' },
-    { skill: 'no-slop-design', why: 'New project from zero: discovery, mini research, moodboard, design tokens.', path: 'skills/no-slop-design/SKILL.md' },
-    { skill: 'emil/pick-ui-library', why: 'Choose a library for a UI primitive from a curated list.', path: 'skills/emil/pick-ui-library/SKILL.md' }
+(function(){
+  var ROUTES = [
+    { re: /landing|marketing|hero section|sell|launch page/i,
+      skill:'hallmark', why:'A new landing page that must not look generated. Dealt theme, browser lint, tiered gates.', path:'skills/hallmark/SKILL.md' },
+    { re: /audit|critique|review|polish|bolder|quieter|harden|hierarchy|ux problem/i,
+      skill:'impeccable', why:'Audit, critique and polish an existing interface. 24 commands, critique rubric, craft floor.', path:'skills/impeccable/SKILL.md' },
+    { re: /palette|font|typeface|typography|chart|style|stack|colors?|colour/i,
+      skill:'ui-ux-pro-max', why:'Pick a style, palette, font pairing, chart type or stack-specific pattern from a searchable DB.', path:'skills/ui-ux-pro-max/SKILL.md' },
+    { re: /animat|easing|jank|motion|transition|gesture|frame/i,
+      skill:'emil/improve-animations', why:'Review and fix motion that already exists: jank, dropped frames, wrong easing.', path:'skills/emil/improve-animations/SKILL.md' },
+    { re: /toast|library|which lib|component lib/i,
+      skill:'emil/pick-ui-library', why:'Choose a library for a UI primitive from a curated list.', path:'skills/emil/pick-ui-library/SKILL.md' },
+    { re: /react native|expo/i,
+      skill:'emil/animate-expo', why:'React Native / Expo motion: Reanimated, gestures, haptics.', path:'skills/emil/animate-expo/SKILL.md' },
+    { re: /edge case|worst case|long name|break|overflow/i,
+      skill:'emil/break-ui', why:'Feed the UI worst-case data and report what breaks.', path:'skills/emil/break-ui/SKILL.md' },
+    { re: /scratch|new project|moodboard|tokens|design system|redesign|from zero/i,
+      skill:'no-slop-design', why:'New project from zero: discovery, mini research, moodboard, design tokens.', path:'skills/no-slop-design/SKILL.md' }
   ];
-  const btns = [...document.querySelectorAll('.prompts button')];
-  const $ = (id) => document.getElementById(id);
-  function select(i) {
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-    const r = ROUTES[i];
-    $('using').textContent = 'Using: ' + r.skill;
-    $('skill').textContent = r.skill;
-    $('why').textContent = r.why;
-    $('path').textContent = r.path;
-  }
-  btns.forEach((b) => b.addEventListener('click', () => select(+b.dataset.i)));
+  var OTHERS = ['hallmark','impeccable','ui-ux-pro-max','no-slop-design','emil/improve-animations'];
 
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
-      const t = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => (btn.textContent = t), 1200);
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $('q');
+
+  function route(text){
+    var hit = -1;
+    for (var i = 0; i < ROUTES.length; i++){ if (ROUTES[i].re.test(text)){ hit = i; break; } }
+    return hit;
+  }
+
+  function show(text){
+    var i = route(text);
+    var out = i === -1
+      ? { skill:'design-router', why:'No rule matched. The router loads nothing and answers directly.', path:'skills/design-router/SKILL.md' }
+      : ROUTES[i];
+    $('v-top').textContent = out.skill;
+    $('v-name').textContent = out.skill;
+    $('v-why').textContent = out.why;
+    $('v-path').textContent = out.path;
+
+    var chips = document.querySelectorAll('.conflict .chip');
+    var rest = OTHERS.filter(function(s){ return s !== out.skill; }).slice(0, 2);
+    var all = [out.skill].concat(rest);
+    chips.forEach(function(c, k){ c.textContent = all[k] || ''; });
+  }
+
+  document.getElementById('sugg').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    input.value = b.dataset.p;
+    show(b.dataset.p);
+  });
+
+  input.addEventListener('input', function(){ show(input.value); });
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') show(input.value); });
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.copy, label = btn.textContent;
+      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var t = document.createElement('textarea');
+        t.value = text; t.setAttribute('readonly',''); t.style.position='absolute'; t.style.left='-9999px';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch(_){}
+        document.body.removeChild(t); done();
+      }
     });
   });
+})();
 </script>
 </body>
 </html>
