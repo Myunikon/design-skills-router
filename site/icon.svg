@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ff4b1f"/>
-  <rect x="22" y="22" width="20" height="20" rx="3" fill="#ffffff" transform="rotate(45 32 32)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="design-skills-router">
+  <rect width="64" height="64" rx="14" fill="#0a0a0c"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M32 8 56 32 32 56 8 32Z" fill="#0a0a0c" stroke="#f2efe9" stroke-width="3"/>
+    <path d="M32 19 45 32 32 45 19 32Z" fill="#0a0a0c" stroke="#f2efe9" stroke-width="2.4"/>
+  </g>
+  <path d="M32 26 38 32 32 38 26 32Z" fill="#ff5a0a"/>
+  <g fill="none" stroke="#ff5a0a" stroke-linecap="round" stroke-width="2.6">
+    <path d="M32 38v8"/>
+  </g>
+  <circle cx="32" cy="50" r="3.4" fill="#ff5a0a"/>
 </svg>
